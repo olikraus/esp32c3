@@ -16,7 +16,15 @@ source ~/.espressif/tools/deactivate_idf_v6.1.1.sh   # deactivate espressif
 deactivate         # deactivate python venv
 ```
 
-## Build
+## Create new project 
+
+``` sh
+idf.py create-project --path ./hello_oled hello_oled
+cd hello_oled
+idf.py set-target esp32c3
+```
+
+## Build Commands
 
 ``` sh
 idf.py set-target esp32c3
@@ -28,3 +36,8 @@ idf.py flash monitor # flash and then monitor
 idf.py fullclean
 ```
 
+## Monitor 
+
+``` sh
+picocom --baud 115200 /dev/ttyACM0
+```
